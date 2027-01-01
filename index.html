@@ -1,12 +1,136 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Nuwanka</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nuwanka Kottegoda · Connector, builder, founder of Kottech</title>
+<meta name="description" content="Nuwanka Kottegoda brings investors, project holders, founders and service companies together, and builds his own ventures through Kottech Inc. Based in Muscat, Oman.">
+<meta property="og:title" content="Nuwanka Kottegoda · Connector, builder, founder of Kottech">
+<meta property="og:description" content="Nuwanka Kottegoda brings investors, project holders, founders and service companies together, and builds his own ventures through Kottech Inc. Based in Muscat, Oman.">
+<meta property="og:image" content="img/hero.jpg">
+<meta name="theme-color" content="#0a0c12">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Montserrat:wght@500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="k-mark" viewBox="730 270 590 500">
+    <path fill="#1E3FAE" d="M 1018.7 279.734 C 1021.02 289.613 1018.49 343.733 1018.26 357.155 C 1017.3 412.843 1019.56 469.384 1016.25 524.779 C 1015.95 529.797 990.282 570.21 985.52 578.059 C 977.736 590.746 970.122 603.537 962.679 616.428 C 959.693 621.618 945.417 647.379 942.596 649.035 C 875.95 688.144 803.397 719.563 736.803 758.975 C 736.148 755.417 762.095 712.987 765.831 706.433 C 810.227 629.869 855.174 553.627 900.669 477.711 L 976.767 349.423 C 989.604 327.786 1004.88 300.223 1018.7 279.734 z"/>
+    <path fill="#E2231A" d="M 1029.93 276.641 C 1033.55 280.761 1050.82 310.952 1054.68 317.509 C 1074.04 349.83 1093.12 382.315 1111.93 414.961 L 1202.19 567.659 C 1238.5 631.504 1275.47 694.974 1313.09 758.059 C 1310 756.96 1293.05 747.379 1289.12 745.259 L 1233.3 715.194 C 1191.75 692.648 1146.1 670.544 1105.55 647.067 C 1089.6 619.092 1073.23 591.355 1056.45 563.864 C 1049.87 552.938 1032.12 526.872 1032.04 516.312 C 1031.86 490.579 1031.93 464.293 1031.7 438.519 L 1029.93 276.641 z"/>
+    <path fill="#FFC20E" d="M 754.015 760.518 C 805.914 733.395 857.979 706.59 910.205 680.103 C 923.108 673.524 936.401 665.984 949.268 659.555 C 956.7 655.842 975.943 656.851 985.012 656.857 L 1039.34 656.942 C 1047.54 656.956 1090.72 656.237 1095.14 658.09 C 1111.68 665.029 1137.47 679.967 1154.51 688.974 C 1202.1 714.123 1253.53 737.869 1300.38 763.768 C 1176.81 761.059 1048.02 763.327 924.101 763.275 L 823.257 763.265 C 813.341 763.273 784.38 764.023 776.499 763.162 C 770.845 763.806 757.76 764.141 752.329 763.296 L 751.558 762.155 L 754.015 760.518 z"/>
+  </symbol>
+</svg>
+<div class="curtain" aria-hidden="true"><svg viewBox="730 270 590 500" aria-hidden="true"><path class="k-a" fill="#1E3FAE" d="M 1018.7 279.734 C 1021.02 289.613 1018.49 343.733 1018.26 357.155 C 1017.3 412.843 1019.56 469.384 1016.25 524.779 C 1015.95 529.797 990.282 570.21 985.52 578.059 C 977.736 590.746 970.122 603.537 962.679 616.428 C 959.693 621.618 945.417 647.379 942.596 649.035 C 875.95 688.144 803.397 719.563 736.803 758.975 C 736.148 755.417 762.095 712.987 765.831 706.433 C 810.227 629.869 855.174 553.627 900.669 477.711 L 976.767 349.423 C 989.604 327.786 1004.88 300.223 1018.7 279.734 z"/><path class="k-b" fill="#E2231A" d="M 1029.93 276.641 C 1033.55 280.761 1050.82 310.952 1054.68 317.509 C 1074.04 349.83 1093.12 382.315 1111.93 414.961 L 1202.19 567.659 C 1238.5 631.504 1275.47 694.974 1313.09 758.059 C 1310 756.96 1293.05 747.379 1289.12 745.259 L 1233.3 715.194 C 1191.75 692.648 1146.1 670.544 1105.55 647.067 C 1089.6 619.092 1073.23 591.355 1056.45 563.864 C 1049.87 552.938 1032.12 526.872 1032.04 516.312 C 1031.86 490.579 1031.93 464.293 1031.7 438.519 L 1029.93 276.641 z"/><path class="k-c" fill="#FFC20E" d="M 754.015 760.518 C 805.914 733.395 857.979 706.59 910.205 680.103 C 923.108 673.524 936.401 665.984 949.268 659.555 C 956.7 655.842 975.943 656.851 985.012 656.857 L 1039.34 656.942 C 1047.54 656.956 1090.72 656.237 1095.14 658.09 C 1111.68 665.029 1137.47 679.967 1154.51 688.974 C 1202.1 714.123 1253.53 737.869 1300.38 763.768 C 1176.81 761.059 1048.02 763.327 924.101 763.275 L 823.257 763.265 C 813.341 763.273 784.38 764.023 776.499 763.162 C 770.845 763.806 757.76 764.141 752.329 763.296 L 751.558 762.155 L 754.015 760.518 z"/></svg></div>
+<div class="grain" aria-hidden="true"></div>
+<header class="hdr">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Nuwanka Kottegoda, home"><svg viewBox="0 0 590 500" aria-hidden="true"><use href="#k-mark" width="590" height="500"/></svg><span class="nm">Nuwanka Kottegoda<small>Kottech Inc.</small></span></a>
+    <div class="hdr-r">
+      <a class="talk link-u" href="contact.html">Let's talk</a>
+      <button class="burger" type="button" data-menu aria-label="Open menu">Menu<i></i></button>
+    </div>
+  </div>
+</header>
+<div class="menu" aria-hidden="true" role="dialog" aria-label="Site menu">
+  <div class="wrap top"><a class="brand" href="index.html"><svg viewBox="0 0 590 500" aria-hidden="true"><use href="#k-mark" width="590" height="500"/></svg><span class="nm">Nuwanka Kottegoda<small>Kottech Inc.</small></span></a><button class="close" type="button" data-close>Close<i></i></button></div>
+  <div class="wrap body"><nav aria-label="Main"><ol><li><a href="index.html" aria-current="page"><small>01</small>Home</a></li><li><a href="network.html"><small>02</small>Network</a></li><li><a href="ventures.html"><small>03</small>Ventures</a></li><li><a href="commodities.html"><small>04</small>Commodities</a></li><li><a href="writing.html"><small>05</small>Writing</a></li><li><a href="kottech.html"><small>06</small>Kottech</a></li><li><a href="contact.html"><small>07</small>Contact</a></li></ol></nav><div class="peek"><img src="img/hero.jpg" alt="" loading="lazy"><img src="img/harbour.jpg" alt="" loading="lazy"><img src="img/studio.jpg" alt="" loading="lazy"><img src="img/port.jpg" alt="" loading="lazy"><img src="img/desk.jpg" alt="" loading="lazy"><img src="img/monoliths.jpg" alt="" loading="lazy"><img src="img/door.jpg" alt="" loading="lazy"></div></div>
+  <div class="wrap"><div class="foot"><span>Muscat, Sultanate of Oman · <span data-clock></span> local time</span><a class="link-u" href="https://www.linkedin.com/in/nuwanka" target="_blank" rel="noopener">LinkedIn</a></div></div>
+</div>
+<main>
+
+<section class="hero" data-theme="dark" aria-label="Introduction">
+  <div class="layer l-bg" data-speed=".22"><img src="img/hero.jpg" alt="Muscat bay at blue hour, with the Hajar mountains behind the city lights"></div>
+  <div class="l-shade"></div>
+  <div class="tag" data-reveal>Muscat · Sultanate of Oman</div>
+  <div class="layer l-title" data-speed="-.12"><div data-mouse="-14"><h1 data-lines aria-label="Nuwanka Kottegoda"><span class="line"><span>Nuwanka</span></span><span class="line"><span>Kottegoda</span></span></h1></div></div>
+  <div class="layer l-fort" data-speed=".05"><div class="drift" data-drift="1"><div data-mouse="26"><span class="glow" aria-hidden="true"></span><img src="img/fort.png" alt="An Omani fort lit at dusk" width="1000" height="557"><span class="anno a-fort" data-reveal="3"><i></i><span><b>Heritage</b><em>Fifty-three years in Oman. The foundation all my work stands on.</em></span></span></div></div></div>
+  <div class="layer l-dhow" data-speed="-.04"><div class="drift" data-drift="-1"><div data-mouse="48"><div class="dhow-w"><img class="boat" src="img/dhow.png" alt="A traditional Omani dhow" width="900" height="624"><img class="refl" src="img/dhow.png" alt="" aria-hidden="true" width="900" height="624"><span class="wake" aria-hidden="true"></span></div><span class="anno a-dhow" data-reveal="4"><i></i><span><b>Trade</b><em>The routes that connect people across the sea.</em></span></span></div></div></div>
+  <div class="l-mist"></div>
+  <div class="ui"><div class="wrap">
+    <p data-reveal="2">Connector, builder and founder of Kottech. I bring the right people together, and I build what I believe in.</p>
+    <span class="scrolly" data-reveal="3"><i></i>Scroll</span>
+    <span class="coord" data-reveal="3">23.61° N, 58.59° E<br><span data-clock></span> in Muscat</span>
+  </div></div>
+</section>
+
+<section class="sec intro" data-theme="light">
+  <div class="wrap">
+    <span class="eyebrow" data-reveal>Introduction</span>
+    <p class="lede-xl" data-words style="margin-top:40px">I work where people, capital and ideas meet. Investors, project holders, founders and the companies that build things all pass through my network, and when the right ones should meet, I make the introduction. Alongside that, I build my own ventures.</p>
+    <div class="meta">
+      <div class="sig" data-reveal><svg viewBox="0 0 590 500" aria-hidden="true"><use href="#k-mark" width="590" height="500"/></svg><span>Nuwanka Kottegoda<br>Founder, Kottech Inc.</span></div>
+      <a class="btn mag" href="network.html" data-reveal="2">See how I work <svg class="arr" viewBox="0 0 18 10" aria-hidden="true"><path d="M0 5h16M12 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<div class="marq" data-theme="light" aria-hidden="true"><div class="tr"><span>Investors</span><span>Project holders</span><span>Founders</span><span>Service companies</span><span>AI</span><span>Technology</span><span>Hardware</span><span>Robotics</span><span>Real estate</span><span>Commodities</span><span>Writing</span><span>Philosophy</span><span>Investors</span><span>Project holders</span><span>Founders</span><span>Service companies</span><span>AI</span><span>Technology</span><span>Hardware</span><span>Robotics</span><span>Real estate</span><span>Commodities</span><span>Writing</span><span>Philosophy</span></div></div>
+
+<section class="sec" data-theme="light">
+  <div class="wrap">
+    <div class="hrow"><h2 data-lines><span class="line"><span>Five <em>chapters</em></span></span></h2><p class="body-l" data-reveal>Each part of my work has its own page. Start anywhere.</p></div>
+    <ol class="chapters"><li><a href="network.html" data-img="img/harbour.jpg"><span class="thumb"><img src="img/harbour.jpg" alt="" loading="lazy"></span><span class="n">01</span><span class="t">Network</span><span class="d">Global networks of investors, project holders and service companies.</span><span class="go"><svg class="arr" viewBox="0 0 18 10" aria-hidden="true"><path d="M0 5h16M12 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></span></a></li><li><a href="ventures.html" data-img="img/studio.jpg"><span class="thumb"><img src="img/studio.jpg" alt="" loading="lazy"></span><span class="n">02</span><span class="t">Ventures</span><span class="d">My own projects across AI, technology, hardware, robotics, design and real estate.</span><span class="go"><svg class="arr" viewBox="0 0 18 10" aria-hidden="true"><path d="M0 5h16M12 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></span></a></li><li><a href="commodities.html" data-img="img/port.jpg"><span class="thumb"><img src="img/port.jpg" alt="" loading="lazy"></span><span class="n">03</span><span class="t">Commodities</span><span class="d">Physical trade across the Gulf and beyond, done carefully.</span><span class="go"><svg class="arr" viewBox="0 0 18 10" aria-hidden="true"><path d="M0 5h16M12 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></span></a></li><li><a href="writing.html" data-img="img/desk.jpg"><span class="thumb"><img src="img/desk.jpg" alt="" loading="lazy"></span><span class="n">04</span><span class="t">Writing</span><span class="d">Books and guides from what I have learned.</span><span class="go"><svg class="arr" viewBox="0 0 18 10" aria-hidden="true"><path d="M0 5h16M12 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></span></a></li><li><a href="kottech.html" data-img="img/monoliths.jpg"><span class="thumb"><img src="img/monoliths.jpg" alt="" loading="lazy"></span><span class="n">05</span><span class="t">Kottech</span><span class="d">The company that carries my name, and the idea behind it.</span><span class="go"><svg class="arr" viewBox="0 0 18 10" aria-hidden="true"><path d="M0 5h16M12 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></span></a></li></ol>
+  </div>
+</section>
+<div class="float" aria-hidden="true"><img src="img/harbour.jpg" alt=""></div>
+
+<section class="hscroll" data-theme="dark" aria-label="Oman">
+  <div class="pin">
+    <div class="head"><div class="wrap"><h2 data-lines><span class="line"><span>Rooted in <em>Oman</em></span></span></h2><div><p class="body-l" style="margin:0" data-reveal>Fifty-three years of family life in the Sultanate. Every introduction starts here.</p><span class="swipe">Swipe <svg class="arr" viewBox="0 0 18 10" aria-hidden="true"><path d="M0 5h16M12 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></span></div></div></div>
+    <div class="track">
+      <figure class="card q"><p>Where the mountains meet the sea, <em>deals are made slowly and kept for life.</em></p></figure>
+      <figure class="card w"><div class="ph"><img src="img/harbour.jpg" alt="Muscat harbour at night" loading="lazy"></div><figcaption><b>Muttrah, Muscat</b><span>The harbour at night</span></figcaption></figure>
+      <figure class="card"><div class="ph"><img src="img/door.jpg" alt="A carved Omani wooden door with brass studs" loading="lazy"></div><figcaption><b>The open door</b><span>Carved teak and brass</span></figcaption></figure>
+      <figure class="card w"><div class="ph"><img src="img/desert.jpg" alt="Sand dunes under the Milky Way" loading="lazy"></div><figcaption><b>Wahiba Sands</b><span>Stillness, and perspective</span></figcaption></figure>
+      <figure class="card"><div class="ph"><img src="img/incense.jpg" alt="Frankincense smoke rising from a brass burner" loading="lazy"></div><figcaption><b>Frankincense</b><span>Oman's oldest trade</span></figcaption></figure>
+    </div>
+    <div class="hbar"><i></i></div>
+  </div>
+</section>
+
+<section class="sec tight" data-theme="light">
+  <div class="wrap">
+    <div class="kv">
+      <div data-reveal><b><span data-count="53">0</span> yrs</b><span>My family's life in Oman</span></div>
+      <div data-reveal="2"><b><span data-count="200" data-pre="$">0</span>M+</b><span>In deals closed with my team</span></div>
+      <div data-reveal="3"><b><span data-count="3">0</span></b><span>Global networks, one introduction at a time</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec kt-tease on-sand" data-theme="light">
+  <div class="wrap grid">
+    <div class="stage" data-mouse="-18"><span class="ring"></span><span class="ring"></span><svg viewBox="0 0 590 500" aria-hidden="true"><use href="#k-mark" width="590" height="500"/></svg></div>
+    <div>
+      <span class="eyebrow" data-reveal>Kottech Inc.</span>
+      <h2 data-lines style="margin-top:26px"><span class="line"><span>Three forces,</span></span><span class="line"><span><em>one mark</em></span></span></h2>
+      <div class="forces">
+        <div data-reveal><span class="dotc" style="background:var(--red)"></span><b>Passion</b><span>The drive that starts things</span></div>
+        <div data-reveal="2"><span class="dotc" style="background:var(--blue)"></span><b>Logic</b><span>The discipline that tests them</span></div>
+        <div data-reveal="3"><span class="dotc" style="background:var(--yel)"></span><b>Temperance</b><span>The balance that makes them last</span></div>
+      </div>
+      <a class="btn mag" style="margin-top:44px" href="kottech.html" data-reveal>Discover Kottech <svg class="arr" viewBox="0 0 18 10" aria-hidden="true"><path d="M0 5h16M12 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="foot" data-theme="dark">
+  <div class="tri"><i style="background:var(--red)"></i><i style="background:var(--blue)"></i><i style="background:var(--yel)"></i></div>
+  <div class="wrap">
+    <div class="cta">
+      <a href="contact.html" class="big" data-cursor="Write"><span class="line"><span>Let's bring the</span></span><span class="line"><span>right people <em>together.</em></span></span></a>
+      <a class="btn mag" href="contact.html">Start a conversation <svg class="arr" viewBox="0 0 18 10" aria-hidden="true"><path d="M0 5h16M12 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
+    </div>
+    <div class="cols">
+      <div><b>Explore</b><a href="network.html">Network</a><a href="ventures.html">Ventures</a><a href="commodities.html">Commodities</a></div>
+      <div><b>More</b><a href="writing.html">Writing</a><a href="kottech.html">Kottech</a><a href="contact.html">Contact</a></div>
+      <div><b>Based in</b>Muscat<br>Sultanate of Oman<br><span data-clock></span> local time</div>
+      <div><b>Elsewhere</b><a href="https://www.linkedin.com/in/nuwanka" target="_blank" rel="noopener">LinkedIn</a></div>
+    </div>
+    <div class="base"><span>© 2027 Kottech Inc. All rights reserved.</span><span>Passion · Logic · Temperance</span></div>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
 </html>
