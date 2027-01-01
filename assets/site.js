@@ -109,7 +109,7 @@ $$('[data-net]').forEach(b=>b.addEventListener('click',()=>{$$('[data-net]').for
 
 /* ---------- forms ---------- */
 const FORM_ENDPOINT='https://api.web3forms.com/submit';
-const FORM_KEY='WEB3FORMS_KEY';
+const FORM_KEY= '13b156b5-d19c-4f11-b22a-c4b7b0554a44';
 $$('form[data-form]').forEach(f=>{
   const st=$('.status',f),btn=$('button[type=submit]',f);
   $$('.chips button',f).forEach(ch=>ch.addEventListener('click',()=>{$$('.chips button',f).forEach(x=>x.setAttribute('aria-pressed',x===ch));const t=$('[name=topic]',f);if(t)t.value=ch.dataset.v||ch.textContent}));
