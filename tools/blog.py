@@ -196,7 +196,7 @@ def fmt_date(d):
 PERSON_REF = {"@id": BASE + "/#person"}
 PERSON = {"@type": "Person", "@id": BASE + "/#person", "name": "Nuwanka Kottegoda", "url": BASE + "/",
           "sameAs": ["https://www.linkedin.com/in/nuwanka"]}
-BLOG_ID = BASE + "/insights/#blog"
+BLOG_ID = BASE + "/insights#blog"
 
 
 def crumbs(items):
@@ -225,7 +225,7 @@ def build():
             "datePublished": a["date"], "dateModified": a["date"], "inLanguage": "en",
             "author": PERSON_REF, "publisher": PERSON_REF, "isPartOf": {"@id": BLOG_ID},
             "articleSection": a["category"], "keywords": a["keywords"],
-            "wordCount": None}, crumbs([("Home", BASE + "/"), ("Insights", BASE + "/insights/"), (a["title"], a["url"])])]
+            "wordCount": None}, crumbs([("Home", BASE + "/"), ("Insights", BASE + "/insights"), (a["title"], a["url"])])]
         del ld_graph[1]["wordCount"]
         if a["faq"]:
             ld_graph.append({"@type": "FAQPage", "@id": a["url"] + "#faq", "mainEntity": [
@@ -282,9 +282,9 @@ def build():
 
     # ----- index page -----
     rows = "".join(
-        f'<li><a href="{a["slug"]}.html"><span class="n">{a["category"]}</span><span class="t">{e(a["title"])}</span><span class="d">{e(a["description"])}<small>{fmt_date(a["date"])} · {a["mins"]} min read</small></span><span class="go">{GO}</span></a></li>'
+        f'<li><a href="/insights/{a["slug"]}.html"><span class="n">{a["category"]}</span><span class="t">{e(a["title"])}</span><span class="d">{e(a["description"])}<small>{fmt_date(a["date"])} · {a["mins"]} min read</small></span><span class="go">{GO}</span></a></li>'
         for a in order)
-    url = BASE + "/insights/"
+    url = BASE + "/insights"
     ld = {"@context": "https://schema.org", "@graph": [PERSON, {
         "@type": "Blog", "@id": BLOG_ID, "url": url, "name": "Insights by Nuwanka Kottegoda",
         "description": "Notes on commodity trade, raising capital and doing business in Oman and the Gulf.",
@@ -322,8 +322,8 @@ def build():
 
     # ----- sitemap -----
     sm = (ROOT / "sitemap.xml").read_text()
-    sm = re.sub(r"\s*<url><loc>https://www\.nuwanka\.com/insights/[^<]*</loc>.*?</url>", "", sm)
-    add = [f'  <url><loc>{BASE}/insights/</loc><lastmod>{order[0]["date"]}</lastmod><priority>0.8</priority></url>']
+    sm = re.sub(r"\s*<url><loc>https://www\.nuwanka\.com/insights[^<]*</loc>.*?</url>", "", sm)
+    add = [f'  <url><loc>{BASE}/insights</loc><lastmod>{order[0]["date"]}</lastmod><priority>0.8</priority></url>']
     add += [f'  <url><loc>{a["url"]}</loc><lastmod>{a["date"]}</lastmod><priority>0.7</priority></url>' for a in order]
     sm = sm.replace("</urlset>", "\n".join(add) + "\n</urlset>")
     (ROOT / "sitemap.xml").write_text(sm)
