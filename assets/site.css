@@ -544,3 +544,12 @@ body[data-force=temperance] .emblem-xl .f-temp{transform:translateY(10px) scale(
 .vcard .back .k{color:#5f574b}
 .bk .bx.behind .cv>div,.bk .bx.behind .cv>svg{display:none}
 .bk .bx.behind .cv::before{content:"+ TOOLKIT";position:absolute;right:12px;top:50%;transform:translateY(-50%) rotate(90deg);transform-origin:center;font:700 11px/1 var(--sans);letter-spacing:.3em;color:#fff;white-space:nowrap;right:-18px}
+/* readable hero labels: soft dark glass behind the text */
+.anno{max-width:270px}
+.anno>span{display:block;padding:12px 16px 13px;background:rgba(8,10,16,.62);-webkit-backdrop-filter:blur(10px) saturate(1.2);backdrop-filter:blur(10px) saturate(1.2);border:1px solid rgba(216,182,119,.28);border-radius:4px;box-shadow:0 10px 30px -12px rgba(0,0,0,.6)}
+.anno b{font-size:11.5px;letter-spacing:.24em;margin-bottom:8px;color:#e6c88d}
+.anno em{font:500 15.5px/1.45 var(--sans);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+@media(max-width:700px){.anno{max-width:190px}.anno>span{padding:10px 12px 11px}.anno b{font-size:10.5px}.anno em{font-size:13.5px;line-height:1.4}}
+.hero .tag{color:rgba(246,241,232,.92);text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.hero .ui p{color:#fff;font-weight:500;text-shadow:0 1px 10px rgba(0,0,0,.75),0 0 2px rgba(0,0,0,.5)}
+.hero .ui .coord{color:rgba(246,241,232,.85);text-shadow:0 1px 8px rgba(0,0,0,.6)}
