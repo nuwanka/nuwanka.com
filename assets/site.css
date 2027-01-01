@@ -420,26 +420,6 @@ p{margin:0 0 1em}
 @media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
 
 /* writing: 3D books */
-.shelf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(24px,3vw,48px);margin-top:80px}
-.bk{display:flex;flex-direction:column}
-.bk .b3{position:relative;aspect-ratio:2/3;perspective:1600px;margin-bottom:28px}
-.bk .bx{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateY(-24deg) rotateX(4deg);transition:transform 1s var(--ease)}
-.bk:hover .bx{transform:rotateY(-8deg) rotateX(0deg) translateY(-8px)}
-.bk .cv{position:absolute;inset:0;border-radius:2px 5px 5px 2px;padding:22px 20px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;box-shadow:inset 6px 0 10px -4px rgba(0,0,0,.35),18px 30px 40px -18px rgba(0,0,0,.5)}
-.bk .cv::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,rgba(255,255,255,0) 40%,rgba(255,255,255,.16) 50%,rgba(255,255,255,0) 60%);transform:translateX(-60%);transition:transform 1.2s var(--ease)}
-.bk:hover .cv::after{transform:translateX(60%)}
-.bk .sp{position:absolute;top:0;bottom:0;left:0;width:26px;transform:rotateY(-90deg);transform-origin:left;filter:brightness(.7)}
-.bk .pg{position:absolute;top:3px;bottom:3px;right:0;width:22px;transform:rotateY(90deg) translateZ(0);transform-origin:right;background:repeating-linear-gradient(90deg,#f3ecdf 0 2px,#ddd3c1 2px 3px)}
-.bk .cv svg{width:30px;height:26px}
-.bk .cv .t{font:400 clamp(16px,1.35vw,20px)/1.2 var(--serif);letter-spacing:0;padding-bottom:.08em}
-.bk .cv .a{font:600 9.5px/1 var(--sans);letter-spacing:.24em;margin-top:12px;opacity:.75}
-.bk h3{font-size:22px;line-height:1.2;margin-bottom:10px}
-.bk p{font-size:14.5px;color:var(--muted);flex:1}
-.bk .buy{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:18px;border-top:1px solid rgba(23,20,15,.14)}
-.bk .price{font:400 24px/1 var(--serif)}
-.bk .buy .btn{height:46px;padding:0 20px;font-size:11px}
-@media(max-width:1000px){.shelf{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.shelf{grid-template-columns:minmax(0,1fr)}.bk .b3{max-width:230px;width:64%;margin-left:auto;margin-right:auto}}
 
 /* drawer */
 .drawer{position:fixed;inset:0;z-index:75;visibility:hidden;pointer-events:none}
@@ -509,3 +489,58 @@ body[data-force=temperance] .emblem-xl .f-temp{transform:translateY(10px) scale(
 
 .hscroll .swipe{display:none}
 @media(max-width:820px){.hscroll .swipe{display:inline-flex;align-items:center;gap:10px;margin-top:18px;font:600 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--brass-l)}}
+
+/* shelf v2: one book per row, readable text */
+.shelf{display:flex;flex-direction:column;gap:clamp(70px,8vw,120px);margin-top:80px}
+.bk{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,6vw,100px);align-items:center}
+.bk:nth-child(even) .b3{order:2}
+.bk .b3{position:relative;aspect-ratio:2/3;perspective:1600px;width:min(100%,340px);justify-self:center}
+.bk .bx{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateY(-18deg) rotateX(3deg);transition:transform 1s var(--ease)}
+.bk:hover .bx{transform:rotateY(-6deg) rotateX(0deg) translateY(-8px)}
+.bk .bx.behind{transform:translate(22%,-5%) rotateY(-18deg) rotateX(3deg) scale(.92);filter:brightness(.92)}
+.bk:hover .bx.behind{transform:translate(30%,-7%) rotateY(-6deg) scale(.92)}
+.bk.duo .b3{margin-right:12%}
+.bk .cv{position:absolute;inset:0;border-radius:2px 5px 5px 2px;padding:26px 24px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;box-shadow:inset 6px 0 10px -4px rgba(0,0,0,.35),18px 30px 40px -18px rgba(0,0,0,.5);-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.bk .cv::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,rgba(255,255,255,0) 40%,rgba(255,255,255,.14) 50%,rgba(255,255,255,0) 60%);transform:translateX(-60%);transition:transform 1.2s var(--ease);pointer-events:none}
+.bk:hover .cv::after{transform:translateX(60%)}
+.bk .sp{position:absolute;top:0;bottom:0;left:0;width:26px;transform:rotateY(-90deg);transform-origin:left;filter:brightness(.7)}
+.bk .pg{position:absolute;top:3px;bottom:3px;right:0;width:22px;transform:rotateY(90deg);transform-origin:right;background:repeating-linear-gradient(90deg,#f3ecdf 0 2px,#ddd3c1 2px 3px)}
+.bk .cv svg{width:34px;height:30px}
+.bk .cv .t{font:400 clamp(21px,1.9vw,28px)/1.18 var(--serif);letter-spacing:0;padding-bottom:.08em;text-shadow:0 1px 0 rgba(0,0,0,.08)}
+.bk .cv .a{font:600 10.5px/1 var(--sans);letter-spacing:.24em;margin-top:14px;opacity:.85}
+.bk .bt{max-width:60ch}
+.bk .bt .eyebrow{margin-bottom:18px}
+.bk h3{font-size:clamp(28px,2.6vw,40px);line-height:1.15;margin:0 0 20px;color:var(--ink)}
+.bk .bt>p{font-size:17px;line-height:1.65;color:#3d372e;margin:0 0 14px}
+.bk .combo{margin:22px 0 6px !important;padding:18px 20px;background:rgba(185,143,74,.1);border-left:3px solid var(--brass);font-size:16px !important;color:#2c2720 !important}
+.bk .combo b{color:var(--ink);font-weight:700}
+.bk .eds{margin-top:26px;border-top:1px solid rgba(23,20,15,.16)}
+.bk .ed{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:18px;padding:18px 0;border-bottom:1px solid rgba(23,20,15,.16)}
+.bk .ed b{display:block;font:600 16px/1.3 var(--sans);color:var(--ink)}
+.bk .ed div span{display:block;font-size:13px;color:#5f574b;margin-top:4px;letter-spacing:.02em}
+.bk .price{font:400 26px/1 var(--serif);color:var(--ink)}
+.bk .ed .btn{height:46px;padding:0 22px;font-size:11px}
+@media(max-width:860px){
+ .bk{grid-template-columns:minmax(0,1fr);gap:36px}
+ .bk:nth-child(even) .b3{order:0}
+ .bk .b3{width:min(62%,260px)}
+ .bk.duo .b3{margin-right:auto;margin-left:14%}
+ .bk .bx,.bk:hover .bx{transform:rotateY(-10deg)}
+ .bk .bx.behind,.bk:hover .bx.behind{transform:translate(24%,-5%) rotateY(-10deg) scale(.92)}
+}
+@media(max-width:480px){
+ .bk .ed{grid-template-columns:minmax(0,1fr) auto;row-gap:12px}
+ .bk .ed .btn{grid-column:1/-1;width:100%;justify-content:center}
+ .bk .bt>p{font-size:16.5px}
+}
+/* flip cards: hide the face that is turned away, so Safari never shows it through */
+.vcard .face{-webkit-transform-style:flat;transform-style:flat}
+.vcard .front{transform:rotateY(0deg)}
+.vcard .front,.vcard .back{transition:visibility 0s linear .5s}
+.vcard .back{visibility:hidden}
+.vcard.flipped .back{visibility:visible}
+.vcard.flipped .front{visibility:hidden}
+.vcard .back p{color:var(--ink);font-size:clamp(19px,1.5vw,23px)}
+.vcard .back .k{color:#5f574b}
+.bk .bx.behind .cv>div,.bk .bx.behind .cv>svg{display:none}
+.bk .bx.behind .cv::before{content:"+ TOOLKIT";position:absolute;right:12px;top:50%;transform:translateY(-50%) rotate(90deg);transform-origin:center;font:700 11px/1 var(--sans);letter-spacing:.3em;color:#fff;white-space:nowrap;right:-18px}
