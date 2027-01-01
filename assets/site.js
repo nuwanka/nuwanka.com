@@ -108,7 +108,8 @@ $$('[data-flip]').forEach(c=>{c.addEventListener('click',()=>c.classList.toggle(
 $$('[data-net]').forEach(b=>b.addEventListener('click',()=>{$$('[data-net]').forEach(x=>x.classList.toggle('on',x===b));$$('[data-net-panel]').forEach(p=>p.classList.toggle('on',p.dataset.netPanel===b.dataset.net));window.__net&&window.__net(b.dataset.net)}));
 
 /* ---------- forms ---------- */
-const FORM_ENDPOINT='https://formsubmit.co/ajax/FORM_ALIAS';
+const FORM_ENDPOINT='https://api.web3forms.com/submit';
+const FORM_KEY='WEB3FORMS_KEY';
 $$('form[data-form]').forEach(f=>{
   const st=$('.status',f),btn=$('button[type=submit]',f);
   $$('.chips button',f).forEach(ch=>ch.addEventListener('click',()=>{$$('.chips button',f).forEach(x=>x.setAttribute('aria-pressed',x===ch));const t=$('[name=topic]',f);if(t)t.value=ch.dataset.v||ch.textContent}));
@@ -116,11 +117,11 @@ $$('form[data-form]').forEach(f=>{
     e.preventDefault();const fd=new FormData(f);
     if(fd.get('_honey'))return;
     if(!fd.get('name')||!fd.get('email')||!f.email.checkValidity()){st.textContent='Please add your name and a valid email.';st.className='status err';return}
-    if(FORM_ENDPOINT.includes('FORM_ALIAS')){st.textContent='This is a preview, so nothing was sent. On the live site your message goes straight to Nuwanka.';st.className='status ok';return}
+    if(FORM_KEY.includes('WEB3FORMS')){st.textContent='This is a preview, so nothing was sent. On the live site your message goes straight to Nuwanka.';st.className='status ok';return}
     btn.disabled=true;st.textContent='Sending…';st.className='status';
-    try{const o=Object.fromEntries(fd);o._subject='nuwanka.com: '+(o.topic||'Message')+' from '+o.name;o._replyto=o.email;o._template='table';o._captcha='false';
+    try{const o=Object.fromEntries(fd);delete o._honey;o.access_key=FORM_KEY;o.subject='nuwanka.com: '+(o.topic||'Message')+' from '+o.name;o.from_name='nuwanka.com';o.replyto=o.email;o.botcheck='';
       const r=await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(o)});
-      if(!r.ok)throw 0;f.reset();st.textContent='Thank you. Your message is on its way, and Nuwanka will reply personally.';st.className='status ok'}
+      const j=await r.json().catch(()=>({}));if(!r.ok||j.success===false)throw 0;f.reset();st.textContent='Thank you. Your message is on its way, and Nuwanka will reply personally.';st.className='status ok'}
     catch(_){st.textContent='Something went wrong. Please try again in a moment.';st.className='status err'}
     finally{btn.disabled=false}
   });
